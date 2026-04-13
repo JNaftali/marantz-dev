@@ -1,10 +1,14 @@
-export function Page({ children, title }: React.PropsWithChildren<{ title?: string }>) {
+export function Page({ children, title, styles: extraStyles }: React.PropsWithChildren<{ title?: string; styles?: string[] }>) {
+	const styles = ['/global.css', ...(extraStyles ?? [])];
 	return (
 		<html lang="en">
 			<head>
 				<meta charSet="UTF-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				<title>{title ?? 'Hello, World!'}</title>
+				{styles.map((url) => (
+					<link rel="stylesheet" href={url} />
+				))}
 			</head>
 			<body>{children}</body>
 		</html>

@@ -2,7 +2,7 @@ import { Link, Page } from './utils';
 
 export default function Resume() {
 	return (
-		<Page title="What does a Josh Marantz do, anyway">
+		<Page title="What does a Josh Marantz do, anyway" styles={['/resume.css']}>
 			<main>
 				<h1>Josh Marantz</h1>
 				<aside>

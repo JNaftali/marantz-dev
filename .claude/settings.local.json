@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(jj status:*)",
+      "Bash(jj log:*)",
+      "Bash(jj git:*)",
+      "Bash(jj diff:*)",
+      "Bash(jj describe:*)"
+    ]
+  }
+}

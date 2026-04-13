@@ -1,4 +1,5 @@
 import { renderToReadableStream } from 'react-dom/server.edge';
+import { Page } from './utils';
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
@@ -12,6 +13,8 @@ export default {
 						</Page>,
 					),
 				);
+			case '/resume':
+				return new Response(await renderToReadableStream(await import('./resume').then(({ default: Page }) => <Page />)));
 			default:
 				return new Response(
 					await renderToReadableStream(
@@ -24,16 +27,3 @@ export default {
 		}
 	},
 } satisfies ExportedHandler<Env>;
-
-function Page({ children, title }: React.PropsWithChildren<{ title?: string }>) {
-	return (
-		<html lang="en">
-			<head>
-				<meta charSet="UTF-8" />
-				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-				<title>{title ?? 'Hello, World!'}</title>
-			</head>
-			<body>{children}</body>
-		</html>
-	);
-}
